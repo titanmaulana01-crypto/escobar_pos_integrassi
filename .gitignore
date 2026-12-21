@@ -1,0 +1,31 @@
+
+# Database credentials
+koneksi.php
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database backups and exports
+*.sql
+*.sql.gz
+/backups/
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/

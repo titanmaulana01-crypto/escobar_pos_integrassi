@@ -1,0 +1,35 @@
+CHECKLIST PENGUJIAN ESCOBAR POS INTEGRASI
+
+SEBELUM UJI
+[ ] Backup/export database db_escobar_pos.
+[ ] Jalankan migrasi_integrasi.sql satu kali (menambahkan stok default 50 per produk).
+[ ] Pastikan Apache dan MySQL aktif.
+[ ] Buka http://localhost/escobar_pos_integrasi/
+[ ] Login dengan KSR001 / kasir123.
+
+ALUR UJI
+[ ] Buka shift menampilkan pengingat modal kas Rp100.000 tanpa input nominal.
+[ ] Dashboard menampilkan shift aktif dan ringkasan penjualan hari ini.
+[ ] Menu produk menampilkan kategori, pencarian, gambar, dan harga dari database.
+[ ] Detail menu: pilih lebih dari satu ukuran untuk satu produk.
+[ ] Detail menu: masukkan catatan berbeda untuk setiap gelas.
+[ ] Keranjang: tidak menampilkan nama pelanggan.
+[ ] Keranjang: setiap gelas tampil sebagai baris tersendiri dan nomor antrean otomatis.
+[ ] Hapus satu gelas: hanya item tersebut yang terhapus, total ikut berubah.
+[ ] Pembayaran tunai: uang kurang ditolak; uang cukup menyimpan transaksi dan menghitung kembalian.
+[ ] Pembayaran QRIS: kasir harus mencentang konfirmasi penerimaan sebelum transaksi diproses.
+[ ] Setelah pembayaran berhasil, stok produk berkurang sesuai jumlah gelas.
+[ ] Sebelum pembayaran, stok tidak berkurang.
+[ ] Struk menampilkan ukuran, catatan per gelas, total, metode, uang diterima, dan kembalian (tunai).
+[ ] Struk tidak menampilkan nama pelanggan.
+[ ] Printer: pilih printer lalu tes cetak melalui dialog print browser.
+[ ] Pengeluaran dapat ditambahkan dan dihapus di halaman Akhiri Shift.
+[ ] Akhiri shift mengubah status shift menjadi selesai dan membatalkan keranjang yang belum dibayar.
+[ ] Laporan menampilkan total tunai, QRIS, omset, transaksi, dan pengeluaran.
+[ ] Kas fisik seharusnya = Rp100.000 + penjualan tunai - total pengeluaran.
+
+CATATAN
+- Uji QRIS pada versi ini adalah konfirmasi manual kasir, belum terhubung ke payment gateway.
+- Pemilihan printer masih berupa status printer di aplikasi; cetak tes memanggil dialog print browser, bukan koneksi Bluetooth langsung.
+- Stok awal 50 per menu merupakan nilai awal simulasi. Sesuaikan dengan data stok yang benar jika kelompok mempunyai angka stok aktual.
+- Jangan uji pada database produksi/berisi transaksi nyata tanpa backup.
